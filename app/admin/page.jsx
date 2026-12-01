@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { TOURS, DESTINATIONS, EXCHANGE_RATES } from '@/lib/data';
+import { TOURS, DESTINATIONS } from '@/lib/data';
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -176,7 +176,6 @@ export default function AdminPage() {
     tour: TOURS[0]?.title || '10 Days Complete Ceylon Odyssey',
     dates: '15 Nov - 25 Nov 2026',
     pax: '2 Adults',
-    amount: 2500,
     status: 'New Inquiry',
     specialRequests: ''
   });
@@ -187,7 +186,6 @@ export default function AdminPage() {
       id: t.id,
       title: t.title,
       duration: t.duration,
-      priceUSD: t.priceUSD,
       category: t.category,
       badge: t.badge,
       featured: true,
@@ -215,7 +213,7 @@ export default function AdminPage() {
       capacity: '4 Pax + Luggage',
       chauffeur: 'Nuwan Perera',
       driverPhone: '+94 77 441 2930',
-      license: 'SLTDA Tourist Driver #TD-9921',
+      license: 'Senior Tourist Chauffeur',
       status: 'On Tour',
       currentLocation: 'Sigiriya -> Kandy Expressway',
       fuelLevel: '85%',
@@ -239,7 +237,7 @@ export default function AdminPage() {
       capacity: '8-12 Luxury Leather Seats',
       chauffeur: 'Chaminda Silva',
       driverPhone: '+94 71 882 1049',
-      license: 'SLTDA Chauffeur Guide #CG-3120',
+      license: 'Lead Chauffeur Guide',
       status: 'Available at BIA Airport',
       currentLocation: 'Katunayake BIA Airport Lounge',
       fuelLevel: '95%',
@@ -263,7 +261,7 @@ export default function AdminPage() {
       capacity: '7-9 Passengers',
       chauffeur: 'Rohan Jayasinghe',
       driverPhone: '+94 76 339 5012',
-      license: 'SLTDA Tourist Chauffeur #TD-4481',
+      license: 'Experienced Tourist Driver',
       status: 'On Tour',
       currentLocation: 'Ella Highlands & Tea Trails',
       fuelLevel: '70%',
@@ -287,7 +285,7 @@ export default function AdminPage() {
       capacity: '3 Passengers',
       chauffeur: 'Dinesh Gamage',
       driverPhone: '+94 77 102 9934',
-      license: 'SLTDA Tourist Chauffeur #TD-8829',
+      license: 'Executive Tourist Chauffeur',
       status: 'Scheduled Maintenance',
       currentLocation: 'Colombo Central Workshop',
       fuelLevel: '40%',
@@ -340,7 +338,6 @@ export default function AdminPage() {
   ]);
 
   // 6. Settings State
-  const [rates, setRates] = useState(EXCHANGE_RATES);
   const [hotline, setHotline] = useState('+94 77 123 4567');
   const [conciergeEmail, setConciergeEmail] = useState('concierge@kcstours.com');
   const [autoEmailConfirm, setAutoEmailConfirm] = useState(true);
@@ -362,8 +359,6 @@ export default function AdminPage() {
     const created = {
       id: newId,
       ...newBooking,
-      amount: Number(newBooking.amount),
-      paidAmount: newBooking.status === 'Confirmed' ? Number(newBooking.amount) : 0,
       createdAt: '2026-09-29',
       assignedDriver: 'Pending Chauffeur Assignment'
     };
@@ -378,7 +373,6 @@ export default function AdminPage() {
       tour: TOURS[0]?.title || '10 Days Complete Ceylon Odyssey',
       dates: '15 Nov - 25 Nov 2026',
       pax: '2 Adults',
-      amount: 2500,
       status: 'New Inquiry',
       specialRequests: ''
     });
@@ -398,7 +392,6 @@ export default function AdminPage() {
   }, [bookings, bookingFilter, searchQuery]);
 
   // Dynamic KPIs
-  const totalRevenue = useMemo(() => bookings.reduce((sum, b) => sum + (b.amount || 0), 0), [bookings]);
   const confirmedCount = useMemo(() => bookings.filter(b => b.status === 'Confirmed').length, [bookings]);
   const activeFleetCount = useMemo(() => fleetList.filter(f => f.status === 'On Tour').length, [fleetList]);
   const pendingInquiriesCount = useMemo(() => bookings.filter(b => b.status === 'New Inquiry' || b.status === 'Quoted').length, [bookings]);
@@ -734,7 +727,7 @@ export default function AdminPage() {
                     <span>1 Workshop Inspection</span>
                   </span>
                   <span className="haulix-telemetry-pill">
-                    <span>⚡ 100% SLTDA Compliance</span>
+                    <span>⚡ 100% Quality & Safety Standards</span>
                   </span>
                   <span className="haulix-telemetry-pill">
                     <span>🛰️ GPS Telemetry Synced</span>
@@ -786,16 +779,16 @@ export default function AdminPage() {
 
                 <div className="haulix-kpi-card">
                   <div className="haulix-kpi-header">
-                    <span className="haulix-kpi-tag">OPERATIONAL REVENUE</span>
+                    <span className="haulix-kpi-tag">TOTAL BOOKINGS</span>
                     <div className="haulix-kpi-icon-wrap" style={{ color: '#F59E0B', borderColor: 'rgba(245, 158, 11, 0.3)', background: 'rgba(245, 158, 11, 0.12)' }}>💎</div>
                   </div>
-                  <div className="haulix-kpi-value">${totalRevenue.toLocaleString()}</div>
+                  <div className="haulix-kpi-value">{bookings.length} Bookings</div>
                   <div className="haulix-mini-progress">
-                    <div className="haulix-mini-fill" style={{ width: `${Math.min(100, Math.round((totalRevenue / 50000) * 100))}%`, background: 'linear-gradient(90deg, #F59E0B, #B45309)' }}></div>
+                    <div className="haulix-mini-fill" style={{ width: '86%', background: 'linear-gradient(90deg, #F59E0B, #B45309)' }}></div>
                   </div>
                   <div className="haulix-kpi-meta">
                     <span className="haulix-trend-badge up">↑ +18.4% MoM</span>
-                    <span>Target: $50k (86%)</span>
+                    <span>Active Pipeline</span>
                   </div>
                 </div>
 
@@ -1071,7 +1064,6 @@ export default function AdminPage() {
                         <th>Tour Package & Route</th>
                         <th>Dates & Pax</th>
                         <th>Assigned Chauffeur & Vehicle</th>
-                        <th>Gross Value</th>
                         <th>Status</th>
                         <th>Actions</th>
                       </tr>
@@ -1099,12 +1091,6 @@ export default function AdminPage() {
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem' }}>
                               <span>🚗</span>
                               <span>{b.assignedDriver}</span>
-                            </div>
-                          </td>
-                          <td>
-                            <strong style={{ color: '#F59E0B' }}>${b.amount.toLocaleString()}</strong>
-                            <div style={{ fontSize: '0.72rem', color: b.paidAmount === b.amount ? '#10B981' : '#94A3B8' }}>
-                              {b.paidAmount === b.amount ? 'Fully Paid' : `$${b.paidAmount} Paid`}
                             </div>
                           </td>
                           <td>
@@ -1146,25 +1132,25 @@ export default function AdminPage() {
               <div className="admin-card" style={{ marginTop: '1.5rem' }}>
                 <div className="admin-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.1rem', margin: 0 }}>Weekly Booking Revenue & Operations Volume</h3>
-                    <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#94A3B8' }}>Daily revenue tracking and traveler volume trends over the past 7 days</p>
+                    <h3 style={{ fontSize: '1.1rem', margin: 0 }}>Weekly Booking & Operations Volume</h3>
+                    <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.78rem', color: '#94A3B8' }}>Daily booking tracking and traveler volume trends over the past 7 days</p>
                   </div>
                   <span className="badge badge-teal">PAST 7 DAYS</span>
                 </div>
                 <div className="revenue-visualizer">
                   {[
-                    { day: 'Mon', val: 3200, height: '45%' },
-                    { day: 'Tue', val: 4900, height: '70%' },
-                    { day: 'Wed', val: 2780, height: '40%' },
-                    { day: 'Thu', val: 6800, height: '95%' },
-                    { day: 'Fri', val: 5100, height: '75%' },
-                    { day: 'Sat', val: 4200, height: '60%' },
-                    { day: 'Sun', val: 3850, height: '55%' }
+                    { day: 'Mon', val: 4, height: '45%' },
+                    { day: 'Tue', val: 7, height: '70%' },
+                    { day: 'Wed', val: 3, height: '40%' },
+                    { day: 'Thu', val: 9, height: '95%' },
+                    { day: 'Fri', val: 7, height: '75%' },
+                    { day: 'Sat', val: 6, height: '60%' },
+                    { day: 'Sun', val: 5, height: '55%' }
                   ].map(col => (
                     <div key={col.day} className="rev-bar-col">
                       <div className="rev-bar-track">
                         <div className="rev-bar-fill" style={{ height: col.height }}>
-                          <span className="rev-tooltip">${col.val}</span>
+                          <span className="rev-tooltip">{col.val}</span>
                         </div>
                       </div>
                       <span className="rev-bar-day">{col.day}</span>
@@ -1238,7 +1224,6 @@ export default function AdminPage() {
                         <th>Selected Tour Package</th>
                         <th>Dates & Schedule</th>
                         <th>Party</th>
-                        <th>Gross Total</th>
                         <th>Status</th>
                         <th>Assigned Chauffeur</th>
                         <th>Actions</th>
@@ -1247,7 +1232,7 @@ export default function AdminPage() {
                     <tbody>
                       {filteredBookings.length === 0 ? (
                         <tr>
-                          <td colSpan="9" style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
+                          <td colSpan="8" style={{ textAlign: 'center', padding: '3rem', color: '#94A3B8' }}>
                             No bookings match your current filter or search criteria.
                           </td>
                         </tr>
@@ -1265,9 +1250,6 @@ export default function AdminPage() {
                             </td>
                             <td>{b.dates}</td>
                             <td>{b.pax}</td>
-                            <td style={{ fontWeight: 700, color: '#F59E0B' }}>
-                              ${b.amount.toLocaleString()}
-                            </td>
                             <td>
                               <select
                                 value={b.status}
@@ -1316,7 +1298,7 @@ export default function AdminPage() {
                 <div>
                   <h1 className="admin-page-title">Tour Packages Catalog CMS</h1>
                   <p className="admin-page-subtitle">
-                    Manage Sri Lanka tour itineraries, update starting USD prices, and control homepage featured tags.
+                    Manage Sri Lanka tour itineraries and control homepage featured tags.
                   </p>
                 </div>
                 <button className="btn btn-sm btn-primary" onClick={() => triggerToast('New Tour Package Builder opened.')}>
@@ -1334,28 +1316,7 @@ export default function AdminPage() {
                     <h3 className="admin-tour-name">{t.title}</h3>
                     <div className="admin-tour-meta">
                       <span>⏱️ {t.duration}</span>
-                      <span>⭐ 4.9 (SLTDA Verified)</span>
-                    </div>
-
-                    <div className="admin-tour-price-box">
-                      <label style={{ fontSize: '0.78rem', color: '#94A3B8' }}>Starting Price (USD per person):</label>
-                      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.3rem' }}>
-                        <input
-                          type="number"
-                          value={t.priceUSD}
-                          onChange={(e) => {
-                            const val = Number(e.target.value);
-                            setToursList(prev => prev.map(item => item.id === t.id ? { ...item, priceUSD: val } : item));
-                          }}
-                          className="admin-input-sm"
-                        />
-                        <button
-                          className="btn btn-sm btn-outline-white"
-                          onClick={() => triggerToast(`Saved price $${t.priceUSD} for "${t.title}"`)}
-                        >
-                          Save
-                        </button>
-                      </div>
+                      <span>⭐ 4.9 (Guest Verified)</span>
                     </div>
 
                     <div className="admin-tour-footer">
@@ -1388,7 +1349,7 @@ export default function AdminPage() {
                 <div>
                   <h1 className="admin-page-title">Destinations & Estimated Durations CMS</h1>
                   <p className="admin-page-subtitle">
-                    Configure recommended stay lengths, exploration hours, and track SLTDA annual tourist footfall across Sri Lankan regions.
+                    Configure recommended stay lengths, exploration hours, and track annual tourist footfall across Sri Lankan regions.
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.6rem' }}>
@@ -1505,9 +1466,9 @@ export default function AdminPage() {
                           {dest.tagline}
                         </p>
 
-                        {/* SLTDA Annual Footfall Box */}
+                        {/* Annual Footfall Box */}
                         <div style={{ background: 'rgba(255,255,255,0.04)', padding: '0.6rem 0.8rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                          <div style={{ fontSize: '0.7rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Annual Footfall (SLTDA Data)</div>
+                          <div style={{ fontSize: '0.7rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Annual Tourist Footfall</div>
                           <div style={{ fontSize: '0.85rem', color: '#F59E0B', fontWeight: 700, marginTop: '0.2rem' }}>
                             📊 {dest.annualFootfall}
                           </div>
@@ -1629,7 +1590,7 @@ export default function AdminPage() {
                         <span className="fleet-val"><a href={`tel:${v.driverPhone}`} style={{ color: '#00A3C4' }}>{v.driverPhone}</a></span>
                       </div>
                       <div className="fleet-row">
-                        <span className="fleet-label">SLTDA License:</span>
+                        <span className="fleet-label">Chauffeur Role:</span>
                         <span className="fleet-val">{v.license}</span>
                       </div>
                       <div className="fleet-row">
@@ -1735,51 +1696,12 @@ export default function AdminPage() {
                 <div>
                   <h1 className="admin-page-title">Portal Settings & Configuration</h1>
                   <p className="admin-page-subtitle">
-                    Manage multi-currency base exchange rates, 24/7 Island Concierge numbers, and operational controls.
+                    Manage 24/7 Island Concierge numbers and operational controls.
                   </p>
                 </div>
               </div>
 
               <div className="admin-settings-grid">
-                {/* Currency Exchange Rates */}
-                <div className="admin-card">
-                  <div className="admin-card-header">
-                    <h3>Multi-Currency Exchange Rates (Base USD)</h3>
-                    <span className="badge badge-teal">Live Converter Engine</span>
-                  </div>
-                  <div className="admin-rates-list">
-                    {Object.entries(rates).map(([code, cur]) => (
-                      <div key={code} className="rate-edit-row">
-                        <span className="rate-code">{code} ({cur.symbol})</span>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>1 USD =</span>
-                          <input
-                            type="number"
-                            step="0.01"
-                            value={cur.rate}
-                            onChange={(e) => {
-                              const val = parseFloat(e.target.value) || 0;
-                              setRates(prev => ({
-                                ...prev,
-                                [code]: { ...prev[code], rate: val }
-                              }));
-                            }}
-                            className="admin-input-sm"
-                            style={{ width: '100px' }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <button
-                    className="btn btn-sm btn-primary"
-                    style={{ marginTop: '1.2rem' }}
-                    onClick={() => triggerToast('Currency exchange rates updated across public website!')}
-                  >
-                    Save Exchange Rates
-                  </button>
-                </div>
-
                 {/* Island Concierge & Contact Controls */}
                 <div className="admin-card">
                   <div className="admin-card-header">
@@ -1858,12 +1780,6 @@ export default function AdminPage() {
                 <div className="dossier-item">
                   <label>Party Details</label>
                   <strong>{selectedBooking.pax}</strong>
-                </div>
-                <div className="dossier-item">
-                  <label>Gross Amount</label>
-                  <strong style={{ color: '#F59E0B', fontSize: '1.2rem' }}>
-                    ${selectedBooking.amount.toLocaleString()}
-                  </strong>
                 </div>
                 <div className="dossier-item">
                   <label>Email Address</label>
@@ -1996,7 +1912,7 @@ export default function AdminPage() {
                   >
                     {TOURS.map(t => (
                       <option key={t.id} value={t.title}>
-                        {t.title} ({t.duration} - ${t.priceUSD})
+                        {t.title} ({t.duration})
                       </option>
                     ))}
                     <option value="Custom Bespoke Itinerary">Custom Bespoke Itinerary</option>
@@ -2027,18 +1943,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="admin-form-row" style={{ marginTop: '1rem' }}>
-                  <div className="admin-form-group">
-                    <label className="admin-label">Gross Amount (USD) *</label>
-                    <input
-                      type="number"
-                      required
-                      value={newBooking.amount}
-                      onChange={(e) => setNewBooking({ ...newBooking, amount: e.target.value })}
-                      className="admin-input"
-                    />
-                  </div>
-                  <div className="admin-form-group">
+                <div className="admin-form-group" style={{ marginTop: '1rem' }}>
                     <label className="admin-label">Initial Status</label>
                     <select
                       value={newBooking.status}
@@ -2050,7 +1955,6 @@ export default function AdminPage() {
                       <option value="Deposit Paid">Deposit Paid</option>
                       <option value="Confirmed">Confirmed</option>
                     </select>
-                  </div>
                 </div>
 
                 <div className="admin-form-group" style={{ marginTop: '1rem' }}>

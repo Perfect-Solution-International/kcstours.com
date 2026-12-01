@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
 
 export default function WishlistPage() {
-  const { wishlist, toggleWishlist, formatPrice } = useApp();
+  const { wishlist, toggleWishlist } = useApp();
 
   return (
     <div style={{ paddingTop: '2rem', paddingBottom: '5rem', minHeight: '80vh' }}>
@@ -84,16 +84,10 @@ export default function WishlistPage() {
                       marginTop: 'auto',
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'space-between',
+                      justifyContent: 'flex-end',
                       paddingTop: '1rem',
                       borderTop: '1px solid #E2E8F0'
                     }}>
-                      <div>
-                        <span style={{ fontSize: '0.75rem', color: '#64748B' }}>From</span>
-                        <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#002D59' }}>
-                          {formatPrice(item.priceUSD || item.startingPrice || 450)}
-                        </div>
-                      </div>
                       <Link 
                         href={`/book?${item.type || 'tour'}=${item.id}`} 
                         className="btn btn-primary btn-sm"

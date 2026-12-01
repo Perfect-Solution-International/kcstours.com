@@ -31,7 +31,7 @@ export default function HomePage() {
         <div className="container hero-content">
           <div className="hero-badge">
             <span>🌴</span>
-            <span>SRI LANKA’S PREMIER TAILOR-MADE TRAVEL PARTNER • SLTDA CERTIFIED</span>
+            <span>BESPOKE PRIVATE TOURS & CHAUFFEURS • BASED IN KALUTARA, SRI LANKA</span>
           </div>
           <h1 className="hero-title">
             DISCOVER THE BEAUTY OF <span>SRI LANKA</span>
@@ -135,8 +135,8 @@ export default function HomePage() {
           <div className="trust-stat-item">
             <div className="trust-stat-icon">🇱🇰</div>
             <div className="trust-stat-info">
-              <h4>SLTDA Certified</h4>
-              <p>Official Sri Lanka Tourism Partner</p>
+              <h4>100% Local Experts</h4>
+              <p>Authentic Sri Lankan Hospitality</p>
             </div>
           </div>
           <div className="trust-stat-item">

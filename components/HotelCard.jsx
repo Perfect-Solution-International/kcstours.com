@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
 
 export default function HotelCard({ hotel }) {
-  const { formatPrice, isInWishlist, toggleWishlist } = useApp();
+  const { isInWishlist, toggleWishlist } = useApp();
   const saved = isInWishlist(hotel.id);
 
   return (
@@ -45,11 +45,7 @@ export default function HotelCard({ hotel }) {
           ))}
         </div>
 
-        <div className="hotel-card-footer" style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '1rem', borderTop: '1px solid #E2E8F0' }}>
-          <div className="hotel-price-box">
-            <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Nightly from</span>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#002D59' }}>{formatPrice(hotel.priceUSD)}</div>
-          </div>
+        <div className="hotel-card-footer" style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingTop: '1rem', borderTop: '1px solid #E2E8F0' }}>
           <div className="hotel-card-actions" style={{ display: 'flex', gap: '0.5rem' }}>
             <Link href={`/hotels/${hotel.id}`} className="btn btn-outline btn-sm">
               Details

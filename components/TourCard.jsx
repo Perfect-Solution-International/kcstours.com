@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
 
 export default function TourCard({ tour }) {
-  const { formatPrice, isInWishlist, toggleWishlist } = useApp();
+  const { isInWishlist, toggleWishlist } = useApp();
   const saved = isInWishlist(tour.id);
 
   return (
@@ -64,11 +64,7 @@ export default function TourCard({ tour }) {
           <li><span>✓</span> All Tolls, Fuel & Chauffeur Stays</li>
         </ul>
 
-        <div className="tour-card-footer">
-          <div className="tour-price-box">
-            <span className="price-sub">From Per Person</span>
-            <span className="price-amount">{formatPrice(tour.priceUSD)}</span>
-          </div>
+        <div className="tour-card-footer" style={{ justifyContent: 'flex-end' }}>
           <div className="tour-card-actions">
             <Link href={`/tours/${tour.id}`} className="btn btn-outline btn-sm">
               View Itinerary

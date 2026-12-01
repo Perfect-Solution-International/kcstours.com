@@ -1,12 +1,10 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { EXCHANGE_RATES } from '@/lib/data';
 
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [currency, setCurrency] = useState('USD');
   const [wishlist, setWishlist] = useState([]);
   const [toast, setToast] = useState(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -29,13 +27,6 @@ export function AppProvider({ children }) {
     setTimeout(() => {
       setToast(null);
     }, 3000);
-  };
-
-  // Currency Formatter
-  const formatPrice = (amountUSD) => {
-    const rateInfo = EXCHANGE_RATES[currency] || EXCHANGE_RATES.USD;
-    const converted = Math.round(amountUSD * rateInfo.rate);
-    return `${rateInfo.symbol} ${converted.toLocaleString()}`;
   };
 
   // Toggle Wishlist
@@ -61,12 +52,6 @@ export function AppProvider({ children }) {
 
   return (
     <AppContext.Provider value={{
-      currency,
-      setCurrency: (c) => {
-        setCurrency(c);
-        showToast(`Prices converted to ${c}`);
-      },
-      formatPrice,
       wishlist,
       toggleWishlist,
       isInWishlist,

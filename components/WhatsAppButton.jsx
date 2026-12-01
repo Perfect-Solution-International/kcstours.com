@@ -33,19 +33,19 @@ export default function WhatsAppButton() {
             <div className="wa-quick-chips">
               <button 
                 className="wa-chip" 
-                onClick={() => window.open('https://wa.me/94771234567?text=Hello%20KCSTours,%20can%20you%20help%20me%20plan%20a%20Sri%20Lanka%20itinerary?', '_blank')}
+                onClick={() => window.open('https://wa.me/94773139529?text=Hello%20KCSTours,%20can%20you%20help%20me%20plan%20a%20Sri%20Lanka%20itinerary?', '_blank')}
               >
                 💬 Help me plan a custom itinerary
               </button>
               <button 
                 className="wa-chip" 
-                onClick={() => window.open('https://wa.me/94771234567?text=Hello%20KCSTours,%20what%20is%20the%20best%20season%20to%20visit%20Sri%20Lanka?', '_blank')}
+                onClick={() => window.open('https://wa.me/94773139529?text=Hello%20KCSTours,%20what%20is%20the%20best%20season%20to%20visit%20Sri%20Lanka?', '_blank')}
               >
                 ☀️ What is the best season to visit?
               </button>
               <button 
                 className="wa-chip" 
-                onClick={() => window.open('https://wa.me/94771234567?text=Hello%20KCSTours,%20I%20want%20to%20book%20a%20private%20airport%20transfer', '_blank')}
+                onClick={() => window.open('https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20want%20to%20book%20a%20private%20airport%20transfer', '_blank')}
               >
                 🚗 Book private airport transfer
               </button>

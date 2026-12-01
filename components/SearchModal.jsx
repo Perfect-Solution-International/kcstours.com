@@ -6,7 +6,7 @@ import { useApp } from '@/context/AppContext';
 import { DESTINATIONS, TOURS, HOTELS, ACTIVITIES } from '@/lib/data';
 
 export default function SearchModal() {
-  const { isSearchOpen, closeSearch, formatPrice } = useApp();
+  const { isSearchOpen, closeSearch } = useApp();
   const [query, setQuery] = useState('');
 
   if (!isSearchOpen) return null;
@@ -66,7 +66,7 @@ export default function SearchModal() {
                   >
                     <div>
                       <div style={{ fontWeight: 700, color: '#002D59' }}>{t.title}</div>
-                      <div style={{ fontSize: '0.8rem', color: '#64748B' }}>⏱️ {t.duration} • from {formatPrice(t.priceUSD)}</div>
+                      <div style={{ fontSize: '0.8rem', color: '#64748B' }}>⏱️ {t.duration}</div>
                     </div>
                     <span className="btn btn-outline btn-sm">View Tour &rarr;</span>
                   </Link>
@@ -126,7 +126,7 @@ export default function SearchModal() {
                   >
                     <div>
                       <div style={{ fontWeight: 700, color: '#002D59' }}>🏨 {h.name}</div>
-                      <div style={{ fontSize: '0.8rem', color: '#64748B' }}>📍 {h.location} • from {formatPrice(h.priceUSD)}/night</div>
+                      <div style={{ fontSize: '0.8rem', color: '#64748B' }}>📍 {h.location}</div>
                     </div>
                     <span className="btn btn-outline btn-sm">View &rarr;</span>
                   </Link>

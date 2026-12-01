@@ -7,7 +7,7 @@ import { useApp } from '@/context/AppContext';
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { currency, setCurrency, wishlist, openSearch, showToast } = useApp();
+  const { wishlist, openSearch, showToast } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -29,8 +29,8 @@ export default function Navbar() {
       <div className="top-bar">
         <div className="container top-bar-inner">
           <div className="top-bar-contact">
-            <a href="tel:+94771234567"><span>📞</span> +94 77 123 4567</a>
-            <a href="https://wa.me/94771234567?text=Hello%20KCSTours,%20I%20would%20like%20to%20inquire%20about%20a%20Sri%20Lanka%20tour" target="_blank" rel="noopener noreferrer">
+            <a href="tel:+94773139529"><span>📞</span> 077 313 9529</a>
+            <a href="https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20would%20like%20to%20inquire%20about%20a%20Sri%20Lanka%20tour" target="_blank" rel="noopener noreferrer">
               <span>💬</span> WhatsApp 24/7 Island Concierge
             </a>
             <a href="mailto:info@kcstours.com"><span>✉️</span> info@kcstours.com</a>
@@ -48,23 +48,6 @@ export default function Navbar() {
               </select>
             </div>
 
-            {/* Currency Selector */}
-            <div className="currency-selector">
-              <span>💱</span>
-              <select 
-                className="currency-select" 
-                value={currency} 
-                onChange={(e) => setCurrency(e.target.value)} 
-                aria-label="Select Currency"
-              >
-                <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (€)</option>
-                <option value="GBP">GBP (£)</option>
-                <option value="AUD">AUD (A$)</option>
-                <option value="CAD">CAD (C$)</option>
-                <option value="LKR">LKR (Rs)</option>
-              </select>
-            </div>
           </div>
         </div>
       </div>
@@ -100,19 +83,6 @@ export default function Navbar() {
 
           {/* Header Right Actions */}
           <div className="header-right">
-            {/* Global Search Button */}
-            <button className="icon-btn" onClick={openSearch} title="Search (Ctrl+K)" aria-label="Search">
-              <span>🔍</span>
-            </button>
-
-            {/* Wishlist Link */}
-            <Link href="/wishlist" className="icon-btn" title="View Saved Tours & Stays" aria-label="Wishlist">
-              <span>❤️</span>
-              {wishlist.length > 0 && (
-                <span className="wishlist-badge">{wishlist.length}</span>
-              )}
-            </Link>
-
             {/* Book Now Primary CTA */}
             <Link href="/book" className="btn btn-primary btn-sm btn-nav-book">
               <span>Book Now</span>

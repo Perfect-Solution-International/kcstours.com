@@ -30,7 +30,7 @@ const KCS_DATA = {
       badge: 'UNESCO World Heritage',
       estimatedStay: '2 - 3 Days',
       visitDuration: '3 - 4 Hours (Rock Climb) / Full Day',
-      annualFootfall: '520,000+ Foreign Tourists (SLTDA)'
+      annualFootfall: '520,000+ Foreign Tourists (Local)'
     },
     {
       id: 'ella',
@@ -772,7 +772,7 @@ const KCS_DATA = {
     {
       category: 'transport',
       question: 'Who will be driving and guiding us during the trip?',
-      answer: 'You will be accompanied by a dedicated, licensed English-speaking Sri Lanka Tourist Development Authority (SLTDA) certified chauffeur-guide or national tour guide. They are experienced professionals who handle all driving, navigation, parking, luggage, and local introductions.'
+      answer: 'You will be accompanied by a dedicated, licensed English-speaking Sri Lanka Tourist Development Authority (Local) certified chauffeur-guide or national tour guide. They are experienced professionals who handle all driving, navigation, parking, luggage, and local introductions.'
     },
     {
       category: 'visas',

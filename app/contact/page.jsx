@@ -62,8 +62,8 @@ export default function ContactPage() {
                 <div className="icon-btn" style={{ background: '#E8F5E9', color: '#10B981', fontSize: '1.3rem' }}>💬</div>
                 <div>
                   <strong style={{ color: '#002D59', display: 'block' }}>WhatsApp 24/7 Concierge:</strong>
-                  <a href="https://wa.me/94771234567" target="_blank" rel="noopener noreferrer" style={{ color: '#10B981', fontWeight: 600 }}>
-                    +94 77 123 4567 (Click to chat)
+                  <a href="https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20would%20like%20to%20plan%20a%20private%20trip%20in%20Sri%20Lanka" target="_blank" rel="noopener noreferrer" style={{ color: '#10B981', fontWeight: 600 }}>
+                    +94 77 313 9529 (Click to chat)
                   </a>
                 </div>
               </div>
@@ -71,15 +71,15 @@ export default function ContactPage() {
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                 <div className="icon-btn" style={{ background: '#EBF4FC', color: '#005696', fontSize: '1.3rem' }}>📞</div>
                 <div>
-                  <strong style={{ color: '#002D59', display: 'block' }}>Direct International Hotline:</strong>
-                  <a href="tel:+94771234567" style={{ color: '#005696' }}>+94 77 123 4567 / +94 11 234 5678</a>
+                  <strong style={{ color: '#002D59', display: 'block' }}>Direct Calling Hotline:</strong>
+                  <a href="tel:+94773139529" style={{ color: '#005696', fontWeight: 600 }}>077 313 9529 / +94 77 313 9529</a>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                 <div className="icon-btn" style={{ background: '#FEF3C7', color: '#B45309', fontSize: '1.3rem' }}>✉️</div>
                 <div>
-                  <strong style={{ color: '#002D59', display: 'block' }}>Email Support:</strong>
+                  <strong style={{ color: '#002D59', display: 'block' }}>Email Inquiries:</strong>
                   <a href="mailto:info@kcstours.com" style={{ color: '#B45309' }}>info@kcstours.com</a>
                 </div>
               </div>
@@ -87,8 +87,8 @@ export default function ContactPage() {
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                 <div className="icon-btn" style={{ background: '#F1F5F9', color: '#475569', fontSize: '1.3rem' }}>📍</div>
                 <div>
-                  <strong style={{ color: '#002D59', display: 'block' }}>Operations Center:</strong>
-                  <span style={{ color: '#64748B' }}>Colombo & Negombo Coastal Hub, Sri Lanka</span>
+                  <strong style={{ color: '#002D59', display: 'block' }}>Location:</strong>
+                  <span style={{ color: '#64748B' }}>Kalutara, Sri Lanka (Islandwide Private Tours & Transfers)</span>
                 </div>
               </div>
             </div>
@@ -98,10 +98,11 @@ export default function ContactPage() {
               padding: '1.2rem',
               borderRadius: '12px',
               border: '1px solid #E2E8F0',
-              fontSize: '0.85rem',
-              color: '#64748B'
+              fontSize: '0.88rem',
+              color: '#475569',
+              lineHeight: 1.6
             }}>
-              🇱🇰 <strong>SLTDA Registered:</strong> License #SLTDA/SQA/TA/00892. Fully approved by the Sri Lanka Tourism Development Authority.
+              🇱🇰 <strong>Locally Owned & Operated in Kalutara:</strong> Experience the true warmth of Sri Lankan hospitality with trusted, experienced private chauffeurs, flexible itineraries, and 100% transparent direct pricing.
             </div>
           </div>
 

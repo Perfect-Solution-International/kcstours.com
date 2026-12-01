@@ -49,9 +49,9 @@ export default function AboutPage() {
               style={{ borderRadius: '24px', boxShadow: 'var(--shadow-xl)', width: '100%' }}
             />
             <div className="about-badge-card">
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#F59E0B' }}>🇱🇰 SLTDA</div>
+              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#005696' }}>🇱🇰 100% Local</div>
               <div style={{ fontSize: '0.82rem', color: '#475569', marginTop: '0.2rem' }}>
-                Sri Lanka Tourism Development Authority Accredited Partner.
+                Born and based in Kalutara, sharing the authentic heart of Sri Lanka.
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function AboutPage() {
               <div className="trust-icon-wrap">💬</div>
               <h3 style={{ color: '#002D59' }}>24/7 Island Emergency Support</h3>
               <p style={{ color: '#64748B' }}>
-                Our operations team in Colombo is active around the clock to support you with flight changes, hospital contacts, or concierge requests.
+                Our dedicated local team in Kalutara is reachable around the clock to support you with itinerary updates, flight changes, or instant concierge assistance.
               </p>
             </div>
             <div className="trust-card" style={{ background: '#ffffff', border: '1px solid #E2E8F0', color: 'var(--text-main)' }}>

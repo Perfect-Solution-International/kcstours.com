@@ -6,7 +6,7 @@ import { DESTINATIONS } from '@/lib/data';
 import { useApp } from '@/context/AppContext';
 
 export default function CustomTourPage() {
-  const { formatPrice, showToast } = useApp();
+  const { showToast } = useApp();
   const [step, setStep] = useState(1);
 
   // Wizard state
@@ -21,11 +21,6 @@ export default function CustomTourPage() {
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
-  // Dynamic estimate calculation
-  const baseRate = { standard: 110, superior: 155, luxury: 285 }[hotelTier] || 155;
-  const activitiesTotal = interests.length * 35;
-  const costPerPerson = Math.round((baseRate * durationDays) + activitiesTotal);
 
   const toggleDest = (id) => {
     setSelectedDests(prev => 
@@ -88,7 +83,7 @@ export default function CustomTourPage() {
                 Back to Homepage
               </Link>
               <a 
-                href={`https://wa.me/94771234567?text=Hello%20KCSTours,%20I%20just%20submitted%20a%20custom%20trip%20request%20for%20${name}`}
+                href={`https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20just%20submitted%20a%20custom%20trip%20request%20for%20${name}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
@@ -331,22 +326,22 @@ export default function CustomTourPage() {
                   Your Custom Journey Summary
                 </h3>
                 <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', marginBottom: '1.8rem' }}>
-                  Here is an instant live quote estimate based on your selections.
+                  Review your selections below and submit to receive a tailored itinerary and quote from our local specialists.
                 </p>
 
                 <div className="builder-summary-card">
                   <div>
                     <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase' }}>
-                      Estimated Starting Price Per Person
+                      Tailored Sri Lanka Private Itinerary
                     </div>
-                    <div className="builder-estimate-price">
-                      {formatPrice(costPerPerson)}
+                    <div className="builder-estimate-price" style={{ fontSize: '1.6rem' }}>
+                      {durationDays} Days • {selectedDests.length} Destinations
                     </div>
                     <div style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.7)', marginTop: '0.2rem' }}>
                       Includes {durationDays} days private vehicle, dedicated driver, fuel, tolls, {hotelTier} hotels & breakfast.
                     </div>
                   </div>
-                  <span className="badge badge-gold">SLTDA Protected Direct Rate</span>
+                  <span className="badge badge-gold">Direct Local Service • No Middlemen</span>
                 </div>
 
                 {/* Contact Form */}

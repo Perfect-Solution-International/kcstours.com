@@ -888,7 +888,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.2rem; border-radius:12px; font-size:0.85rem; color:#475569; margin-bottom:1.5rem;">
-            <div style="font-weight:700; color:#002D59; margin-bottom:0.4rem;">🔒 256-Bit SSL Encrypted & SLTDA Certified Guarantee</div>
+            <div style="font-weight:700; color:#002D59; margin-bottom:0.4rem;">🔒 256-Bit SSL Encrypted & Local Certified Guarantee</div>
             Free cancellation up to 21 days prior to departure. Zero hidden service fees.
           </div>
 
@@ -926,7 +926,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
             <button class="btn btn-outline" onclick="window.print()">🖨️ Print Voucher</button>
-            <a href="https://wa.me/94771234567?text=Hello%20KCSTours,%20I%20have%20confirmed%20booking%20${bookingRef}" target="_blank" class="btn btn-primary" style="background:#25D366; border-color:#25D366;">💬 WhatsApp Concierge</a>
+            <a href="https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20have%20confirmed%20booking%20${bookingRef}" target="_blank" class="btn btn-primary" style="background:#25D366; border-color:#25D366;">💬 WhatsApp Concierge</a>
             <button class="btn btn-primary" onclick="app.closeModal('bookingModal')">Done</button>
           </div>
         </div>

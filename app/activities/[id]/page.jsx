@@ -8,7 +8,7 @@ import { useApp } from '@/context/AppContext';
 
 export default function ActivityDetailPage() {
   const { id } = useParams();
-  const { formatPrice, isInWishlist, toggleWishlist } = useApp();
+  const { isInWishlist, toggleWishlist } = useApp();
   const act = ACTIVITIES.find(a => a.id === id);
 
   if (!act) {
@@ -78,9 +78,9 @@ export default function ActivityDetailPage() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748B', textTransform: 'uppercase' }}>Price per person</span>
-                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#002D59' }}>
-                    {formatPrice(act.priceUSD)}
+                  <span style={{ fontSize: '0.8rem', color: '#64748B', textTransform: 'uppercase' }}>Private Experience</span>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#002D59' }}>
+                    Request a Free Quote
                   </div>
                 </div>
                 <button 

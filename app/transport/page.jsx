@@ -4,19 +4,16 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { VEHICLES, AIRPORT_TRANSFERS } from '@/lib/data';
-import { useApp } from '@/context/AppContext';
 
 export default function TransportPage() {
   const router = useRouter();
-  const { formatPrice } = useApp();
   const [selectedDropoff, setSelectedDropoff] = useState('Colombo City Center');
   const [selectedVehicle, setSelectedVehicle] = useState('sedan');
 
   const routeInfo = AIRPORT_TRANSFERS.find(r => r.to.toLowerCase().includes(selectedDropoff.toLowerCase())) || AIRPORT_TRANSFERS[1];
-  const fare = selectedVehicle === 'van' ? routeInfo.vanUSD : routeInfo.sedanUSD;
 
   const handleBookTransfer = () => {
-    router.push(`/book?type=transfer&dest=${encodeURIComponent(routeInfo.to)}&veh=${selectedVehicle}&fare=${fare}`);
+    router.push(`/book?type=transfer&dest=${encodeURIComponent(routeInfo.to)}&veh=${selectedVehicle}`);
   };
 
   return (
@@ -95,8 +92,8 @@ export default function TransportPage() {
               <div style={{ fontSize: '0.85rem', color: '#64748B' }}>
                 Estimated Journey Time: <strong>{routeInfo.duration}</strong>
               </div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#002D59' }}>
-                {formatPrice(fare)} <span style={{ fontSize: '0.85rem', fontWeight: 'normal', color: '#64748B' }}>(Guaranteed Flat Fare)</span>
+              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#002D59' }}>
+                Private Air-Conditioned Airport Transfer
               </div>
             </div>
             <button className="btn btn-gold btn-lg" onClick={handleBookTransfer}>
@@ -127,11 +124,7 @@ export default function TransportPage() {
                 ))}
               </ul>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.2rem', paddingTop: '1rem', borderTop: '1px solid #E2E8F0' }}>
-                <div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Per Day (Chauffeur + Fuel)</div>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#002D59' }}>{formatPrice(veh.pricePerDayUSD)}</div>
-                </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: '1.2rem', paddingTop: '1rem', borderTop: '1px solid #E2E8F0' }}>
                 <Link href={`/book?vehicle=${veh.id}`} className="btn btn-outline btn-sm">
                   Hire Vehicle
                 </Link>
@@ -159,9 +152,9 @@ export default function TransportPage() {
               </p>
             </div>
             <div>
-              <h4 style={{ color: '#38BDF8', fontSize: '1.1rem', marginBottom: '0.4rem' }}>SLTDA Certified Drivers</h4>
+              <h4 style={{ color: '#38BDF8', fontSize: '1.1rem', marginBottom: '0.4rem' }}>Experienced Local Chauffeurs</h4>
               <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>
-                Experienced national tour drivers vetted by Sri Lanka Tourism Development Authority.
+                Friendly, polite English-speaking chauffeurs who know every scenic turn, tea plantation, and coastal route.
               </p>
             </div>
             <div>

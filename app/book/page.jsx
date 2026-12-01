@@ -8,7 +8,7 @@ import { useApp } from '@/context/AppContext';
 
 function BookingContent() {
   const searchParams = useSearchParams();
-  const { formatPrice, showToast } = useApp();
+  const { showToast } = useApp();
 
   const tourParam = searchParams.get('tour');
   const hotelParam = searchParams.get('hotel');
@@ -55,14 +55,8 @@ function BookingContent() {
   const [paymentMethod, setPaymentMethod] = useState('deposit_20');
   const [bookingRef, setBookingRef] = useState('');
 
-  const basePrice = selectedItem.priceUSD || selectedItem.pricePerDayUSD || 450;
-  const subtotal = (basePrice * adults) + (basePrice * 0.5 * children);
-  const addonsTotal = addons.reduce((acc, curr) => acc + curr.price, 0);
-  const grandTotal = subtotal + addonsTotal;
-  const depositAmount = Math.round(grandTotal * 0.20);
-
-  const toggleAddon = (id, label, price, checked) => {
-    if (checked) setAddons(prev => [...prev, { id, label, price }]);
+  const toggleAddon = (id, label, checked) => {
+    if (checked) setAddons(prev => [...prev, { id, label }]);
     else setAddons(prev => prev.filter(a => a.id !== id));
   };
 
@@ -145,9 +139,6 @@ function BookingContent() {
                   <h4 style={{ fontSize: '1.2rem', color: '#002D59', margin: '0.2rem 0' }}>
                     {selectedItem.title || selectedItem.name}
                   </h4>
-                  <div style={{ fontSize: '0.88rem', color: '#64748B' }}>
-                    Base rate: <strong>{formatPrice(basePrice)}</strong> / adult
-                  </div>
                 </div>
               </div>
 
@@ -193,26 +184,9 @@ function BookingContent() {
                   <label className="form-label">Chauffeur Guide Language</label>
                   <select className="form-control">
                     <option>English Speaking Licensed Chauffeur Guide</option>
-                    <option>German Speaking Chauffeur Guide (+ $25/day)</option>
-                    <option>French Speaking Chauffeur Guide (+ $25/day)</option>
+                    <option>German Speaking Chauffeur Guide</option>
+                    <option>French Speaking Chauffeur Guide</option>
                   </select>
-                </div>
-              </div>
-
-              <div className="price-summary-box">
-                <div className="price-summary-row">
-                  <span>{adults} Adults × {formatPrice(basePrice)}</span>
-                  <span>{formatPrice(basePrice * adults)}</span>
-                </div>
-                {children > 0 && (
-                  <div className="price-summary-row">
-                    <span>{children} Children (50% off) × {formatPrice(basePrice * 0.5)}</span>
-                    <span>{formatPrice(basePrice * 0.5 * children)}</span>
-                  </div>
-                )}
-                <div className="price-summary-row total">
-                  <span>Estimated Subtotal:</span>
-                  <span>{formatPrice(subtotal)}</span>
                 </div>
               </div>
 
@@ -236,9 +210,9 @@ function BookingContent() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
                 {[
-                  { id: 'vip_lounge', title: 'Colombo Airport VIP Silk Route Lounge', desc: 'Fast-track immigration, customs clearance, and executive lounge access', price: 60 },
-                  { id: 'hotel_upgrade', title: '5-Star Luxury Room & Villa Upgrade', desc: 'Upgrade to superior ocean-view suites and heritage colonial bungalows', price: 220 },
-                  { id: 'ayurveda_pack', title: 'Full 90-Minute Ayurvedic Body Massage', desc: 'Herbal oils, herbal steam bath, and relaxation treatment by certified doctor', price: 45 }
+                  { id: 'vip_lounge', title: 'Colombo Airport VIP Silk Route Lounge', desc: 'Fast-track immigration, customs clearance, and executive lounge access' },
+                  { id: 'hotel_upgrade', title: '5-Star Luxury Room & Villa Upgrade', desc: 'Upgrade to superior ocean-view suites and heritage colonial bungalows' },
+                  { id: 'ayurveda_pack', title: 'Full 90-Minute Ayurvedic Body Massage', desc: 'Herbal oils, herbal steam bath, and relaxation treatment by certified doctor' }
                 ].map(opt => (
                   <label 
                     key={opt.id}
@@ -257,7 +231,7 @@ function BookingContent() {
                       <input 
                         type="checkbox"
                         checked={addons.some(a => a.id === opt.id)}
-                        onChange={(e) => toggleAddon(opt.id, opt.title, opt.price, e.target.checked)}
+                        onChange={(e) => toggleAddon(opt.id, opt.title, e.target.checked)}
                         style={{ width: '20px', height: '20px' }}
                       />
                       <div>
@@ -265,24 +239,8 @@ function BookingContent() {
                         <div style={{ fontSize: '0.82rem', color: '#64748B' }}>{opt.desc}</div>
                       </div>
                     </div>
-                    <strong style={{ color: '#005696' }}>+{formatPrice(opt.price)}</strong>
                   </label>
                 ))}
-              </div>
-
-              <div className="price-summary-box">
-                <div className="price-summary-row">
-                  <span>Base Package:</span>
-                  <span>{formatPrice(subtotal)}</span>
-                </div>
-                <div className="price-summary-row">
-                  <span>VIP Upgrades:</span>
-                  <span>{formatPrice(addonsTotal)}</span>
-                </div>
-                <div className="price-summary-row total">
-                  <span>Grand Total:</span>
-                  <span>{formatPrice(grandTotal)}</span>
-                </div>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1.5rem' }}>
@@ -299,7 +257,7 @@ function BookingContent() {
                 Lead Traveler Contact Details
               </h4>
               <p style={{ fontSize: '0.88rem', color: '#64748B', marginBottom: '1.5rem' }}>
-                Required to issue your official SLTDA travel voucher and coordinate airport pickup.
+                Required to confirm your private itinerary voucher and coordinate seamless airport pickup.
               </p>
 
               <form onSubmit={handleNextToPayment}>
@@ -408,7 +366,7 @@ function BookingContent() {
                     style={{ marginTop: '0.3rem' }}
                   />
                   <div>
-                    <strong style={{ color: '#002D59' }}>Pay 20% Deposit Now ({formatPrice(depositAmount)})</strong>
+                    <strong style={{ color: '#002D59' }}>Pay 20% Deposit Now</strong>
                     <div style={{ fontSize: '0.85rem', color: '#64748B', marginTop: '0.2rem' }}>
                       Secure your chauffeur and hotel bookings. Settle remaining 80% 14 days before arrival or upon meeting your chauffeur in Sri Lanka.
                     </div>
@@ -434,7 +392,7 @@ function BookingContent() {
                     style={{ marginTop: '0.3rem' }}
                   />
                   <div>
-                    <strong style={{ color: '#002D59' }}>Pay 100% In Full ({formatPrice(grandTotal)}) - 5% Early Bird Discount Applied</strong>
+                    <strong style={{ color: '#002D59' }}>Pay 100% In Full - 5% Early Bird Discount Applied</strong>
                     <div style={{ fontSize: '0.85rem', color: '#64748B', marginTop: '0.2rem' }}>
                       Instant confirmed electronic voucher with guaranteed vehicle upgrade.
                     </div>
@@ -477,7 +435,7 @@ function BookingContent() {
                 color: '#475569',
                 marginBottom: '2rem'
               }}>
-                🔒 <strong>256-Bit SSL Encrypted & SLTDA Bonded:</strong> Free cancellation up to 21 days prior to departure. Zero hidden fees.
+                🔒 <strong>100% Guaranteed Booking & Secure Reservation:</strong> Free cancellation up to 21 days prior to departure. Zero hidden fees.
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -511,7 +469,6 @@ function BookingContent() {
                   <div><strong>Start Date:</strong> {startDate}</div>
                   <div><strong>Travelers:</strong> {adults} Adults, {children} Children</div>
                   <div><strong>Lead Guest:</strong> {name} ({country})</div>
-                  <div><strong>Total Amount:</strong> {formatPrice(grandTotal)}</div>
                   <div><strong>Status:</strong> <span style={{ color: '#10B981', fontWeight: 700 }}>✓ Confirmed & Protected</span></div>
                 </div>
 
@@ -525,7 +482,7 @@ function BookingContent() {
                   🖨️ Print Voucher
                 </button>
                 <a 
-                  href={`https://wa.me/94771234567?text=Hello%20KCSTours,%20I%20have%20confirmed%20booking%20${bookingRef}`}
+                  href={`https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20have%20confirmed%20booking%20${bookingRef}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"

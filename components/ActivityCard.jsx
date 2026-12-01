@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
 
 export default function ActivityCard({ activity }) {
-  const { formatPrice, isInWishlist, toggleWishlist } = useApp();
+  const { isInWishlist, toggleWishlist } = useApp();
   const saved = isInWishlist(activity.id);
 
   return (
@@ -39,10 +39,7 @@ export default function ActivityCard({ activity }) {
         </Link>
         <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.5 }}>{activity.description}</p>
         
-        <div className="activity-card-footer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid #E2E8F0' }}>
-          <div className="activity-price-box" style={{ fontSize: '1.2rem', fontWeight: 800, color: '#002D59' }}>
-            {formatPrice(activity.priceUSD)} <span style={{ fontSize: '0.75rem', fontWeight: 'normal', color: '#64748B' }}>/ person</span>
-          </div>
+        <div className="activity-card-footer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid #E2E8F0' }}>
           <div className="activity-card-actions" style={{ display: 'flex', gap: '0.4rem' }}>
             <Link href={`/activities/${activity.id}`} className="btn btn-outline btn-sm">
               Details

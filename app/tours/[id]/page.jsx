@@ -9,7 +9,7 @@ import { useApp } from '@/context/AppContext';
 export default function TourDetailPage() {
   const { id } = useParams();
   const router = useRouter();
-  const { formatPrice, isInWishlist, toggleWishlist, showToast } = useApp();
+  const { isInWishlist, toggleWishlist, showToast } = useApp();
   const [activeDay, setActiveDay] = useState(0);
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
@@ -24,8 +24,6 @@ export default function TourDetailPage() {
   }
 
   const saved = isInWishlist(tour.id);
-  const baseRate = tour.priceUSD;
-  const estimatedTotal = (baseRate * adults) + (baseRate * 0.5 * children);
 
   const handleBookNow = () => {
     router.push(`/book?tour=${tour.id}&adults=${adults}&children=${children}&date=${startDate}`);
@@ -88,10 +86,6 @@ export default function TourDetailPage() {
           <div className="spec-item">
             <span className="spec-label">Guide Language</span>
             <span className="spec-val">🗣️ English / German</span>
-          </div>
-          <div className="spec-item">
-            <span className="spec-label">Rate From</span>
-            <span className="spec-val" style={{ color: '#00A3C4' }}>{formatPrice(tour.priceUSD)} / pax</span>
           </div>
         </div>
 
@@ -202,11 +196,11 @@ export default function TourDetailPage() {
               boxShadow: 'var(--shadow-xl)',
               border: '1px solid #E2E8F0'
             }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.2rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748B', textTransform: 'uppercase' }}>Starting from</span>
-                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#002D59' }}>
-                    {formatPrice(tour.priceUSD)} <span style={{ fontSize: '0.85rem', fontWeight: 'normal', color: '#64748B' }}>/ adult</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748B', textTransform: 'uppercase' }}>Tailor-Made Private Tour</span>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#002D59' }}>
+                    Request a Free Quote
                   </div>
                 </div>
                 <button 
@@ -255,24 +249,6 @@ export default function TourDetailPage() {
                       <option key={n} value={n}>{n} Child{n !== 1 ? 'ren' : ''}</option>
                     ))}
                   </select>
-                </div>
-              </div>
-
-              {/* Live Cost Breakdown */}
-              <div className="price-summary-box">
-                <div className="price-summary-row">
-                  <span>{adults} Adults × {formatPrice(baseRate)}</span>
-                  <span>{formatPrice(baseRate * adults)}</span>
-                </div>
-                {children > 0 && (
-                  <div className="price-summary-row">
-                    <span>{children} Children (50% off)</span>
-                    <span>{formatPrice(baseRate * 0.5 * children)}</span>
-                  </div>
-                )}
-                <div className="price-summary-row total">
-                  <span>Total Estimate:</span>
-                  <span>{formatPrice(estimatedTotal)}</span>
                 </div>
               </div>
 

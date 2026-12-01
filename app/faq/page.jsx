@@ -104,7 +104,7 @@ export default function FAQPage() {
               Contact Concierge &rarr;
             </Link>
             <a 
-              href="https://wa.me/94771234567" 
+              href="https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20have%20a%20question%20about%20traveling%20to%20Sri%20Lanka" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn btn-outline"

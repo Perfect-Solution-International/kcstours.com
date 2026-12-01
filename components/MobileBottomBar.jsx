@@ -7,13 +7,13 @@ export default function MobileBottomBar() {
   return (
     <nav className="mobile-bottom-bar" aria-label="Mobile Quick Actions">
       <div className="mobile-bottom-inner">
-        <a href="tel:+94771234567" className="mob-action-btn mob-btn-call" title="Call Concierge">
+        <a href="tel:+94773139529" className="mob-action-btn mob-btn-call" title="Call Concierge">
           <span className="mob-icon">📞</span>
           <span className="mob-label">Call Us</span>
         </a>
 
         <a 
-          href="https://wa.me/94771234567?text=Hello%20KCSTours,%20I%20would%20like%20to%20inquire%20about%20a%20tour" 
+          href="https://wa.me/94773139529?text=Hello%20KCSTours,%20I%20would%20like%20to%20inquire%20about%20a%20tour" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="mob-action-btn mob-btn-whatsapp"

@@ -8,7 +8,7 @@ import { useApp } from '@/context/AppContext';
 
 export default function HotelDetailPage() {
   const { id } = useParams();
-  const { formatPrice, isInWishlist, toggleWishlist } = useApp();
+  const { isInWishlist, toggleWishlist } = useApp();
   const hotel = HOTELS.find(h => h.id === id);
 
   if (!hotel) {
@@ -93,9 +93,9 @@ export default function HotelDetailPage() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748B', textTransform: 'uppercase' }}>Nightly from</span>
-                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#002D59' }}>
-                    {formatPrice(hotel.priceUSD)} <span style={{ fontSize: '0.85rem', fontWeight: 'normal', color: '#64748B' }}>/ room</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748B', textTransform: 'uppercase' }}>Handpicked Stay</span>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#002D59' }}>
+                    Request Availability
                   </div>
                 </div>
                 <button 

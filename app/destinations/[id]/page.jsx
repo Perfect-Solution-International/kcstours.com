@@ -7,11 +7,9 @@ import { DESTINATIONS, TOURS, ACTIVITIES, HOTELS } from '@/lib/data';
 import TourCard from '@/components/TourCard';
 import HotelCard from '@/components/HotelCard';
 import ActivityCard from '@/components/ActivityCard';
-import { useApp } from '@/context/AppContext';
 
 export default function DestinationDetailPage() {
   const { id } = useParams();
-  const { formatPrice } = useApp();
   const dest = DESTINATIONS.find(d => d.id === id);
 
   if (!dest) {
@@ -69,10 +67,6 @@ export default function DestinationDetailPage() {
           <div className="spec-item">
             <span className="spec-label">Average Climate</span>
             <span className="spec-val">🌡️ {dest.climate}</span>
-          </div>
-          <div className="spec-item">
-            <span className="spec-label">Tours Starting From</span>
-            <span className="spec-val" style={{ color: '#00A3C4' }}>{formatPrice(dest.startingPrice)}</span>
           </div>
         </div>
 
