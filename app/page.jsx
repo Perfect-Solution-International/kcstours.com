@@ -3,11 +3,12 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { DESTINATIONS, TOURS, HOTELS, ACTIVITIES, REVIEWS, FAQS } from '@/lib/data';
+import { DESTINATIONS, TOURS, HOTELS, ACTIVITIES, FAQS } from '@/lib/data';
 import TourCard from '@/components/TourCard';
 import DestinationCard from '@/components/DestinationCard';
 import HotelCard from '@/components/HotelCard';
 import ActivityCard from '@/components/ActivityCard';
+import TrustindexReviews from '@/components/TrustindexReviews';
 import { useApp } from '@/context/AppContext';
 
 export default function HomePage() {
@@ -279,9 +280,9 @@ export default function HomePage() {
       </section>
 
       {/* Transport Callout */}
-      <section className="section" style={{ background: '#002D59', color: '#ffffff' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'center' }}>
-          <div>
+      <section className="section transport-callout-section">
+        <div className="container">
+          <div className="transport-callout-content">
             <span className="badge badge-teal" style={{ marginBottom: '1rem' }}>Door-to-Door Freedom</span>
             <h2 style={{ color: '#ffffff', fontSize: '2.2rem', marginBottom: '1rem' }}>
               Private Chauffeur Fleet & Airport Transfers
@@ -298,13 +299,18 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div>
-            <img 
-              src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80" 
-              alt="Luxury Sedan" 
-              style={{ borderRadius: '16px', boxShadow: 'var(--shadow-xl)' }}
-            />
-          </div>
+        </div>
+        <div className="transport-callout-video-wrap">
+          <video
+            className="transport-callout-video"
+            src="/videos/chauffeur-fleet.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+          />
+          <div className="transport-callout-fade" />
         </div>
       </section>
 
@@ -317,31 +323,7 @@ export default function HomePage() {
             <p>Verified reviews from guests across the UK, Germany, Australia, and France.</p>
           </div>
 
-          <div className="reviews-grid">
-            {REVIEWS.map((rev, idx) => (
-              <div key={idx} className="review-card">
-                <div className="review-header">
-                  <img src={rev.avatar} alt={rev.name} className="reviewer-avatar" />
-                  <div>
-                    <h4 className="reviewer-name">{rev.name}</h4>
-                    <div className="reviewer-country">{rev.flag} {rev.country} • <span style={{ color: '#64748B' }}>{rev.date}</span></div>
-                  </div>
-                </div>
-                <div style={{ color: 'var(--accent-gold)', fontSize: '1.1rem', marginBottom: '0.6rem' }}>★★★★★</div>
-                <h5 style={{ fontSize: '1.05rem', marginBottom: '0.5rem', color: '#002D59' }}>"{rev.title}"</h5>
-                <p className="review-quote">{rev.comment}</p>
-                <div style={{ marginTop: 'auto' }}>
-                  <span className="review-tour-tag">Booked: {rev.tour}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <Link href="/reviews" className="btn btn-outline">
-              <span>Read All Verified Traveler Reviews &rarr;</span>
-            </Link>
-          </div>
+          <TrustindexReviews />
         </div>
       </section>
 
@@ -387,7 +369,25 @@ export default function HomePage() {
               <h2>Ready to Explore Sri Lanka?</h2>
               <p>Subscribe to receive secret travel itineraries, seasonal discounts, and weather insights.</p>
             </div>
-            <form className="newsletter-form" onSubmit={(e) => { e.preventDefault(); showToast('🎉 Thank you for subscribing to KCSTours Ceylon dispatch!'); e.target.reset(); }}>
+            <form className="newsletter-form" onSubmit={async (e) => {
+              e.preventDefault();
+              const form = e.currentTarget;
+              const emailInput = form.querySelector('input[type="email"]');
+              const email = emailInput?.value?.trim();
+              if (!email) return;
+              try {
+                const res = await fetch('/api/send-email', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ type: 'newsletter', data: { email } }),
+                });
+                if (!res.ok) throw new Error('Failed');
+                showToast('🎉 Thank you for subscribing to KCSTours Ceylon dispatch!');
+                form.reset();
+              } catch {
+                showToast('❌ Subscription failed. Please try again.');
+              }
+            }}>
               <input type="email" className="newsletter-input" placeholder="Enter your email address" required />
               <button type="submit" className="btn btn-gold">Subscribe</button>
             </form>

@@ -21,6 +21,7 @@ export default function CustomTourPage() {
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const toggleDest = (id) => {
     setSelectedDests(prev => 
@@ -34,14 +35,41 @@ export default function CustomTourPage() {
     );
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name || !email) {
       alert('Please fill in your name and email address to receive your custom proposal.');
       return;
     }
-    setSubmitted(true);
-    showToast('🎉 Custom trip request received! Our destination team will prepare your itinerary.');
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'custom-tour',
+          data: {
+            name,
+            email,
+            phone,
+            durationDays,
+            travelMonth,
+            travelerType,
+            hotelTier,
+            selectedDests,
+            interests,
+            notes,
+          },
+        }),
+      });
+      if (!res.ok) throw new Error('Failed to send');
+      setSubmitted(true);
+      showToast('🎉 Custom trip request received! Our destination team will prepare your itinerary.');
+    } catch {
+      showToast('❌ Could not send request. Please try again or chat with us on WhatsApp.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -396,8 +424,8 @@ export default function CustomTourPage() {
 
                   <div className="builder-nav-btns">
                     <button type="button" className="btn btn-outline-white" onClick={() => setStep(4)}>&larr; Back</button>
-                    <button type="submit" className="btn btn-gold btn-lg">
-                      Request My Custom Itinerary Proposal ✨
+                    <button type="submit" className="btn btn-gold btn-lg" disabled={submitting}>
+                      {submitting ? 'Sending Request...' : 'Request My Custom Itinerary Proposal ✨'}
                     </button>
                   </div>
                 </form>

@@ -7,6 +7,7 @@ import { useApp } from '@/context/AppContext';
 export default function ContactPage() {
   const { showToast } = useApp();
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,10 +17,23 @@ export default function ContactPage() {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    showToast('🎉 Message sent! Our team will contact you shortly.');
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', data: formData }),
+      });
+      if (!res.ok) throw new Error('Failed to send');
+      setSubmitted(true);
+      showToast('🎉 Message sent! Our team will contact you shortly.');
+    } catch {
+      showToast('❌ Could not send message. Please try again or reach us on WhatsApp.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -203,8 +217,8 @@ export default function ContactPage() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }}>
-                  <span>Send Travel Inquiry</span>
+                <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%' }} disabled={submitting}>
+                  <span>{submitting ? 'Sending...' : 'Send Travel Inquiry'}</span>
                   <span>&rarr;</span>
                 </button>
               </form>

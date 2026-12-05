@@ -54,6 +54,7 @@ function BookingContent() {
   const [specialRequests, setSpecialRequests] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('deposit_20');
   const [bookingRef, setBookingRef] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const toggleAddon = (id, label, checked) => {
     if (checked) setAddons(prev => [...prev, { id, label }]);
@@ -69,11 +70,41 @@ function BookingContent() {
     setStep(4);
   };
 
-  const handleConfirmBooking = () => {
+  const handleConfirmBooking = async () => {
     const ref = `KCS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-    setBookingRef(ref);
-    setStep(5);
-    showToast('🎉 Booking confirmed! Your voucher is generated.');
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'booking',
+          data: {
+            bookingRef: ref,
+            itemTitle: selectedItem.title || selectedItem.name,
+            itemType,
+            name,
+            email,
+            phone,
+            country,
+            startDate,
+            adults,
+            children,
+            addons,
+            paymentMethod,
+            specialRequests,
+          },
+        }),
+      });
+      if (!res.ok) throw new Error('Failed to send');
+      setBookingRef(ref);
+      setStep(5);
+      showToast('🎉 Booking confirmed! Your voucher is generated.');
+    } catch {
+      showToast('❌ Could not send booking email. Please try again or contact us on WhatsApp.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -440,8 +471,8 @@ function BookingContent() {
 
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <button className="btn btn-outline" onClick={() => setStep(3)}>&larr; Back</button>
-                <button className="btn btn-gold btn-lg" onClick={handleConfirmBooking}>
-                  Confirm Reservation & Issue Voucher 🎉
+                <button className="btn btn-gold btn-lg" onClick={handleConfirmBooking} disabled={submitting}>
+                  {submitting ? 'Confirming...' : 'Confirm Reservation & Issue Voucher 🎉'}
                 </button>
               </div>
             </div>

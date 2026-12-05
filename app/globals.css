@@ -5482,3 +5482,86 @@ button {
   gap: 1rem;
 }
 
+/* Transport Callout Full-Bleed Right Video */
+.transport-callout-section {
+  position: relative;
+  background: #002D59;
+  color: #ffffff;
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.transport-callout-section .container {
+  max-width: 1440px;
+  width: 100%;
+  padding-left: clamp(1.5rem, 4vw, 4rem);
+}
+
+.transport-callout-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.transport-callout-video-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.transport-callout-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+  display: block;
+}
+
+.transport-callout-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #002D59 0%,
+    rgba(0, 45, 89, 0.92) 14%,
+    rgba(0, 45, 89, 0.45) 32%,
+    rgba(0, 45, 89, 0) 52%
+  );
+}
+
+@media (max-width: 900px) {
+  .transport-callout-section {
+    flex-direction: column;
+    min-height: auto;
+    padding-bottom: 0;
+  }
+
+  .transport-callout-content {
+    max-width: 100%;
+  }
+
+  .transport-callout-video-wrap {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    margin-top: 2rem;
+  }
+
+  .transport-callout-fade {
+    background: linear-gradient(
+      180deg,
+      #002D59 0%,
+      rgba(0, 45, 89, 0.5) 22%,
+      rgba(0, 45, 89, 0) 48%
+    );
+  }
+}
+
+
